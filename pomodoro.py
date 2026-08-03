@@ -33,17 +33,17 @@ FONT_SESSION = ("Microsoft YaHei", 10)
 FONT_STATS = ("Microsoft YaHei", 9)
 
 # ====== 颜色配置 ======
-# 通过统一的配色方案让界面更像一个现代桌面应用
-COLOR_BG = "#1e1e2e"
-COLOR_FRAME = "#2a2a3c"
-COLOR_TEXT = "#cdd6f4"
-COLOR_ACCENT = "#89b4fa"
-COLOR_BREAK = "#a6e3a1"
-COLOR_LONG_BREAK = "#f9e2af"
-COLOR_BUTTON = "#45475a"
-COLOR_BUTTON_ACTIVE = "#585b70"
-COLOR_PROGRESS = "#89b4fa"
-COLOR_PAUSE_BG = "#2a1a2e"
+# 暖色系配色：以咖啡、奶油、橙金为主色调
+COLOR_BG = "#2b1e1a"
+COLOR_FRAME = "#3a2923"
+COLOR_TEXT = "#f0e0cc"
+COLOR_ACCENT = "#e8924f"
+COLOR_BREAK = "#7aa874"
+COLOR_LONG_BREAK = "#e8c45f"
+COLOR_BUTTON = "#4d362d"
+COLOR_BUTTON_ACTIVE = "#634538"
+COLOR_PROGRESS = "#e8924f"
+COLOR_PAUSE_BG = "#3a1e20"
 
 
 class PomodoroApp:
@@ -177,7 +177,7 @@ class PomodoroApp:
 
         self.start_btn = tk.Button(
             btn_frame, text="开 始", font=("Microsoft YaHei", 12, "bold"),
-            width=9, bg=COLOR_ACCENT, fg="#1e1e2e",
+            width=9, bg=COLOR_ACCENT, fg="#2b1e1a",
             activebackground=COLOR_BUTTON_ACTIVE,
             relief="flat", borderwidth=0, cursor="hand2",
             command=self._toggle_run
@@ -215,7 +215,7 @@ class PomodoroApp:
         # --- 快捷键提示 ---
         hint = tk.Label(
             self.root, text="快捷键: 空格=开始/暂停  R=重置  S=跳过",
-            font=("Microsoft YaHei", 8), bg=COLOR_BG, fg="#585b70"
+            font=("Microsoft YaHei", 8), bg=COLOR_BG, fg="#8a7560"
         )
         hint.pack(pady=(2, 0))
 
@@ -293,7 +293,7 @@ class PomodoroApp:
         else:
             # 当前未运行，点击后开始：设置为运行状态并触发计时器
             self.running = True
-            self.start_btn.config(text="暂 停", bg="#f38ba8")
+            self.start_btn.config(text="暂 停", bg="#e07050")
             self.root.configure(bg=COLOR_BG)
             self.timer_label.config(fg=COLOR_TEXT)
             self._tick()
